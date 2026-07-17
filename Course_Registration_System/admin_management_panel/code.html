@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Academic Clarity - Admin Course Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#00714e",
+                        "on-primary-fixed-variant": "#264191",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#4059aa",
+                        "surface": "#f8f9ff",
+                        "secondary": "#006c4a",
+                        "secondary-fixed-dim": "#68dba9",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#aaadaf",
+                        "primary-fixed": "#dce1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#0d1c2e",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-surface-variant": "#444651",
+                        "on-background": "#0d1c2e",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface-container-highest": "#d5e3fc",
+                        "primary": "#00236f",
+                        "background": "#f8f9ff",
+                        "outline-variant": "#c5c5d3",
+                        "secondary-fixed": "#85f8c4",
+                        "on-secondary-fixed-variant": "#005137",
+                        "tertiary": "#272b2d",
+                        "secondary-container": "#82f5c1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-variant": "#d5e3fc",
+                        "primary-container": "#1e3a8a",
+                        "on-secondary-fixed": "#002114",
+                        "tertiary-container": "#3d4143",
+                        "inverse-primary": "#b6c4ff",
+                        "on-primary-container": "#90a8ff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "margin-desktop": "48px",
+                        "sm": "16px",
+                        "lg": "40px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-72 sticky left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col p-md gap-md">
+<div class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary">Academic Clarity</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Admin Panel</p>
+</div>
+<div class="flex flex-col flex-1 gap-base">
+<!-- Nav Item 1 -->
+<a class="flex items-center gap-sm text-on-surface-variant p-sm rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Nav Item 2 (ACTIVE) -->
+<a class="flex items-center gap-sm bg-primary-container text-on-primary-container rounded-lg p-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Course Management</span>
+</a>
+<!-- Nav Item 3 -->
+<a class="flex items-center gap-sm text-on-surface-variant p-sm rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Student Records</span>
+</a>
+<!-- Nav Item 4 -->
+<a class="flex items-center gap-sm text-on-surface-variant p-sm rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="font-label-md text-label-md">Faculty Directory</span>
+</a>
+<!-- Nav Item 5 -->
+<a class="flex items-center gap-sm text-on-surface-variant p-sm rounded-lg hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">System Settings</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-md flex flex-col gap-sm">
+<div class="flex items-center gap-sm p-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a mature academic administrator in a clean modern office, wearing professional attire. The lighting is soft and natural, emphasizing a trustworthy and experienced persona. The visual style is crisp and corporate with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-GnQYM5vvT0Y6bwg6wMxGa4ArEIQluJDgl1-gIOCUIu5jJQVwRwBHgUMuLcGiR27TPumfIRu_2728eVnIC66RyKtuxcYR6qqM2y0ow_heDqSS0jnOWApif-J3xDY42_xaV5Jf7jFtKcQscNMhs5qL93aedir9FY0Y9zC75jS8q3Hou7YKF39GiVvfvzm39eIOt_tj2fEq2j27LJzlt9g9ejDk4noFScKh_lfpH5n-d0DJX_7Y3D-9qw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Admin User</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Academic Registrar</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                Generate Report
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto px-margin-desktop py-lg max-w-screen-2xl mx-auto">
+<!-- Header & Top Summary Stats -->
+<header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-base">Course Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Oversee academic curricula and enrollment performance.</p>
+</div>
+<button class="flex items-center gap-xs bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-lg hover:opacity-90 active:scale-[0.98] shadow-md transition-all" onclick="toggleModal(true)">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add New Course
+            </button>
+</header>
+<!-- Brief Dashboard Summary (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+<div class="glass-panel p-md rounded-xl flex flex-col justify-between h-32">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="group">group</span>
+                    Total Students
+                </span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg text-primary">12,482</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container px-xs rounded-full">+4%</span>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl flex flex-col justify-between h-32">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="assignment_turned_in">assignment_turned_in</span>
+                    Total Enrollments
+                </span>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg text-primary">34,102</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container px-xs rounded-full">+12%</span>
+</div>
+</div>
+<div class="md:col-span-2 relative overflow-hidden bg-primary-container rounded-xl p-md flex items-center justify-between text-on-primary-container">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md">Course Efficiency Index</h3>
+<p class="font-body-md text-body-md opacity-80">92% Average completion rate across departments</p>
+</div>
+<div class="relative z-10 font-display-lg text-display-lg">92%</div>
+<!-- Abstract visual element -->
+<div class="absolute -right-10 -bottom-10 opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-[120px]" data-icon="insights">insights</span>
+</div>
+</div>
+</section>
+<!-- Course Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-md border-b border-outline-variant flex flex-col sm:flex-row justify-between items-center gap-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Active Catalog</h3>
+<div class="flex items-center gap-sm w-full sm:w-auto">
+<div class="relative flex-1 sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-body-md text-body-md" placeholder="Search courses..." type="text"/>
+</div>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+<th class="px-md py-sm">Course Name</th>
+<th class="px-md py-sm">Instructor</th>
+<th class="px-md py-sm">Department</th>
+<th class="px-md py-sm">Students</th>
+<th class="px-md py-sm">Status</th>
+<th class="px-md py-sm text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant">
+<!-- Table Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-primary">CS101: Introduction to Computer Science</span>
+<span class="font-label-sm text-on-surface-variant">Credits: 4.0</span>
+</div>
+</td>
+<td class="px-md py-md">Dr. Sarah Miller</td>
+<td class="px-md py-md">Engineering</td>
+<td class="px-md py-md">1,240</td>
+<td class="px-md py-md">
+<span class="px-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm">Active</span>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex justify-end gap-xs">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-primary">HIST204: Global Perspectives in History</span>
+<span class="font-label-sm text-on-surface-variant">Credits: 3.0</span>
+</div>
+</td>
+<td class="px-md py-md">Prof. James Chen</td>
+<td class="px-md py-md">Humanities</td>
+<td class="px-md py-md">842</td>
+<td class="px-md py-md">
+<span class="px-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm">Active</span>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex justify-end gap-xs">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-primary">ECON301: Intermediate Microeconomics</span>
+<span class="font-label-sm text-on-surface-variant">Credits: 4.0</span>
+</div>
+</td>
+<td class="px-md py-md">Dr. Elena Rodriguez</td>
+<td class="px-md py-md">Economics</td>
+<td class="px-md py-md">456</td>
+<td class="px-md py-md">
+<span class="px-xs py-0.5 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-sm">Archived</span>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex justify-end gap-xs">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-primary">PHYS102: Introduction to Quantum Mechanics</span>
+<span class="font-label-sm text-on-surface-variant">Credits: 4.0</span>
+</div>
+</td>
+<td class="px-md py-md">Dr. Alistair Vance</td>
+<td class="px-md py-md">Physics</td>
+<td class="px-md py-md">210</td>
+<td class="px-md py-md">
+<span class="px-xs py-0.5 rounded-full bg-surface-container-highest text-on-primary-container font-label-sm">Drafting</span>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex justify-end gap-xs">
+<button class="p-1.5 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md bg-surface-container-lowest flex items-center justify-between border-t border-outline-variant font-label-md text-label-md text-on-surface-variant">
+<span>Showing 1 to 4 of 124 courses</span>
+<div class="flex gap-xs">
+<button class="px-sm py-1 border border-outline-variant rounded-lg hover:bg-surface-container-low">Previous</button>
+<button class="px-sm py-1 border border-outline-variant rounded-lg hover:bg-surface-container-low">Next</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-on-background/40 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-md" id="modalBackdrop">
+<!-- Add New Course Modal -->
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200">
+<header class="px-md py-sm border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-primary">Register New Course</h3>
+<button class="p-1 hover:bg-surface-variant rounded-full transition-colors" onclick="toggleModal(false)">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</header>
+<form class="p-md grid grid-cols-1 md:grid-cols-2 gap-md" onsubmit="event.preventDefault(); toggleModal(false);">
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Course Title</label>
+<input class="px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="e.g., Advanced Micro-Architecture" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Department</label>
+<select class="px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+<option>Computer Science</option>
+<option>Humanities</option>
+<option>Science</option>
+<option>Business</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Course Code</label>
+<input class="px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="CS-402" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Instructor</label>
+<input class="px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Search faculty..." type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Credit Hours</label>
+<input class="px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="3.0" step="0.5" type="number"/>
+</div>
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Description</label>
+<textarea class="px-md py-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Briefly describe the course objectives..." rows="3"></textarea>
+</div>
+<div class="md:col-span-2 flex justify-end gap-sm mt-md">
+<button class="px-md py-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" onclick="toggleModal(false)" type="button">
+                        Discard Draft
+                    </button>
+<button class="bg-primary text-on-primary px-lg py-sm font-label-md text-label-md rounded-lg shadow-md hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
+                        Publish Course
+                    </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+        function toggleModal(show) {
+            const modal = document.getElementById('modalBackdrop');
+            if (show) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Add some atmospheric micro-interaction
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body></html>

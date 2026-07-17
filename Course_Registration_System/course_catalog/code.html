@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Catalog | Academic Clarity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#00714e",
+                        "on-primary-fixed-variant": "#264191",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#4059aa",
+                        "surface": "#f8f9ff",
+                        "secondary": "#006c4a",
+                        "secondary-fixed-dim": "#68dba9",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#aaadaf",
+                        "primary-fixed": "#dce1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#0d1c2e",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-surface-variant": "#444651",
+                        "on-background": "#0d1c2e",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface-container-highest": "#d5e3fc",
+                        "primary": "#00236f",
+                        "background": "#f8f9ff",
+                        "outline-variant": "#c5c5d3",
+                        "secondary-fixed": "#85f8c4",
+                        "on-secondary-fixed-variant": "#005137",
+                        "tertiary": "#272b2d",
+                        "secondary-container": "#82f5c1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-variant": "#d5e3fc",
+                        "primary-container": "#1e3a8a",
+                        "on-secondary-fixed": "#002114",
+                        "tertiary-container": "#3d4143",
+                        "inverse-primary": "#b6c4ff",
+                        "on-primary-container": "#90a8ff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "margin-desktop": "48px",
+                        "sm": "16px",
+                        "lg": "40px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- TopNavBar Component -->
+<nav class="w-full top-0 sticky z-50 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex justify-between items-center px-margin-desktop py-base max-w-screen-2xl mx-auto h-16">
+<!-- Brand Logo -->
+<div class="font-headline-md text-headline-md font-bold text-primary">
+                Academic Clarity
+            </div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer active:opacity-80 transition-colors duration-200" href="#">Course Catalog</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary cursor-pointer active:opacity-80 transition-colors duration-200" href="#">My Courses</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary cursor-pointer active:opacity-80 transition-colors duration-200" href="#">Profile</a>
+</div>
+<!-- Trailing Actions & Search (Combined for UI density) -->
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-label-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64" placeholder="Quick search..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-screen-2xl mx-auto px-margin-desktop py-lg">
+<!-- Hero / Header Section -->
+<header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Available Courses</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Explore our comprehensive curriculum and enroll in the next step of your academic journey. Filter by department or search for specific subjects.
+                </p>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<span>Registration ends in 4 days</span>
+</div>
+</header>
+<!-- Filters & Search Bar Section -->
+<section class="mb-lg space-y-md">
+<div class="flex flex-wrap items-center gap-md">
+<!-- Search -->
+<div class="flex-1 min-w-[300px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-white border border-outline-variant rounded-xl shadow-sm focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Search by course code, name, or instructor..." type="text"/>
+</div>
+<!-- Category Filters (Bento-style tabs) -->
+<div class="flex items-center gap-xs overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+<button class="px-md py-2.5 bg-primary text-white rounded-full font-label-md shadow-md">All Departments</button>
+<button class="px-md py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-md hover:bg-surface-container-low transition-all">Computer Science</button>
+<button class="px-md py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-md hover:bg-surface-container-low transition-all">Mathematics</button>
+<button class="px-md py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-md hover:bg-surface-container-low transition-all">Business</button>
+<button class="px-md py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-md hover:bg-surface-container-low transition-all">Arts &amp; Humanities</button>
+</div>
+</div>
+<!-- Secondary Filters -->
+<div class="flex items-center justify-between border-t border-outline-variant pt-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs">
+<span class="font-label-md text-on-surface-variant">Credits:</span>
+<select class="bg-transparent border-none font-label-md text-primary focus:ring-0 cursor-pointer">
+<option>Any</option>
+<option>1-2 Units</option>
+<option>3-4 Units</option>
+<option>5+ Units</option>
+</select>
+</div>
+<div class="flex items-center gap-xs">
+<span class="font-label-md text-on-surface-variant">Availability:</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+<span class="ml-2 font-label-md text-on-surface-variant">Show Open Only</span>
+</label>
+</div>
+</div>
+<div class="font-label-md text-on-surface-variant">
+                    Showing <span class="font-bold text-on-surface">24</span> results
+                </div>
+</div>
+</section>
+<!-- Course Cards Grid -->
+<section class="course-grid">
+<!-- Course Card 1 -->
+<div class="flex flex-col bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional top-down photograph of a high-end workstation featuring a sleek laptop, mathematical notebooks, and a cup of dark coffee. The scene is brightly lit with a clean, light-mode aesthetic using shades of cool blue and white. The composition is minimalist and organized, conveying intellectual focus and modern educational rigor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWvwkX--H4jV4e-VogPRlf3zPmWS_JJnRbIwfCbTtvDANgwHvEor6pH9ox4OWXM2tWk2AH_7ci-WM1YMhU7mWcgm7FtEHxlgcCMKPa8G_NWa4EAzTqFnIcctvVniUchkKXWoieCafQz7rh_3W_G1FRrmQhLqxP8pxp2y___V_ZicicXduPQKur1VJwGsoymt3Qj8iG6Jp48LShfTVRHWcnBhNbvnPgtDbM4udo5_zN6Z0oM2CBu7XoMw"/>
+<div class="absolute top-3 left-3 bg-primary text-white font-label-md px-3 py-1 rounded-md">CS101</div>
+<div class="absolute top-3 right-3 bg-secondary-container text-on-secondary-container font-label-md px-3 py-1 rounded-md shadow-sm">3 Credits</div>
+</div>
+<div class="p-sm flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Introduction to Computing</h3>
+</div>
+<div class="flex items-center gap-xs mb-md">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="font-label-md text-on-surface-variant">Dr. Alan Turing</span>
+</div>
+<div class="space-y-xs mb-lg flex-grow">
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Mon, Wed • 10:00 AM - 11:30 AM</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span>Engineering Hall, RM 402</span>
+</div>
+<div class="flex items-center gap-sm font-label-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span class="text-on-surface-variant">Seats Available:</span>
+<span class="text-secondary font-bold">12 / 40</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-white font-label-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">
+                        Enroll Now
+                    </button>
+</div>
+</div>
+<!-- Course Card 2 (Full Seat Example) -->
+<div class="flex flex-col bg-white border border-outline-variant rounded-xl overflow-hidden opacity-90 grayscale-[0.2]">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist digital illustration of geometric shapes and data charts in a professional slate blue and emerald green palette. The lighting is soft and even, mimicking a well-lit modern business studio. The overall mood is serious and authoritative, representing corporate finance and data analytics in an academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtJtRdwhuFfDIK4kiE4GH0Q1oSe7Qn4VjIOVguvIh20Rx1GlWfiERfEB0eIvPH9M-QEm5zyNTwd2BLvvNbZ7CcwBi5PSrB8lWf-CxIxI4DZXU1_PLVU4RRpIIAguiDt3W39tc0khIdiHPmYHzp-zm5v0-wk98fH0W6_PJ3hvNiFhWgHSbnNCTHYcN-WKsZpfPQaMfH0m2EfJ4lyVW4l7UTeEzbXkQI4ZdqoMPycAuQPdWdwn6VT6A_wA"/>
+<div class="absolute top-3 left-3 bg-primary text-white font-label-md px-3 py-1 rounded-md">BUS205</div>
+<div class="absolute top-3 right-3 bg-secondary-container text-on-secondary-container font-label-md px-3 py-1 rounded-md shadow-sm">4 Credits</div>
+<div class="absolute inset-0 bg-on-surface/40 flex items-center justify-center">
+<span class="bg-error text-white font-bold font-label-md px-4 py-2 rounded-full uppercase tracking-wider">Waitlist Only</span>
+</div>
+</div>
+<div class="p-sm flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Corporate Finance II</h3>
+</div>
+<div class="flex items-center gap-xs mb-md">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="font-label-md text-on-surface-variant">Prof. Sarah Jenkins</span>
+</div>
+<div class="space-y-xs mb-lg flex-grow">
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Tue, Thu • 2:00 PM - 3:30 PM</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span>Business Tower, RM 105</span>
+</div>
+<div class="flex items-center gap-sm font-label-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span class="text-on-surface-variant">Seats Available:</span>
+<span class="text-error font-bold">0 / 25</span>
+</div>
+</div>
+<button class="w-full py-3 bg-outline-variant text-on-surface-variant font-label-md rounded-lg cursor-not-allowed opacity-50" disabled="">
+                        Class Full
+                    </button>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="flex flex-col bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of architectural blueprints and drafting tools on a white oak desk. High-key natural light pours in from a side window, creating soft shadows and a bright, airy feeling. The color palette is composed of pristine whites, soft greys, and navy blue accents. It evokes a sense of precision, creativity, and professional engineering design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_msFCTd3xKVa2LZTyXYqckKs1WaT3NOVV7hxXCH9n6bCscTzB2G5XfFCa-ujHN-3HUz3ThaJpA1SQsk-R-xXf5VOtZDczZBwhvAda5-P2vZs8OU48L9X9IzKkWdw-6t1Z_-3wk5AZu5rT4zdU5UNn3n7G0QiNcai2mQcifPedZkAgGxWgnA2GYCBV9KvdSbEPFmuQClbmffQF7wMGU9AhfdA-53MvcC8TfffX-8qbmKrH29jHJoSPtQ"/>
+<div class="absolute top-3 left-3 bg-primary text-white font-label-md px-3 py-1 rounded-md">ARC310</div>
+<div class="absolute top-3 right-3 bg-secondary-container text-on-secondary-container font-label-md px-3 py-1 rounded-md shadow-sm">5 Credits</div>
+</div>
+<div class="p-sm flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Sustainable Urbanism</h3>
+</div>
+<div class="flex items-center gap-xs mb-md">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="font-label-md text-on-surface-variant">Dr. Elena Rodriguez</span>
+</div>
+<div class="space-y-xs mb-lg flex-grow">
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Friday • 9:00 AM - 1:00 PM</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span>Design Lab A</span>
+</div>
+<div class="flex items-center gap-sm font-label-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span class="text-on-surface-variant">Seats Available:</span>
+<span class="text-secondary font-bold">5 / 15</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-white font-label-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">
+                        Enroll Now
+                    </button>
+</div>
+</div>
+<!-- Course Card 4 -->
+<div class="flex flex-col bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern laboratory setting showing colorful chemical reactions in glass beakers. The image is captured with a shallow depth of field, focusing on a vibrant green solution. The lighting is crisp and bright, highlighting the laboratory's clean, professional environment. Dominant colors are emerald green, navy blue, and clinical white, suggesting scientific inquiry and laboratory rigor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXWD3nIgKSjpR6QvFtYno_P-GNyGJ7cHg72p3igtZyEGZbGH2yH_v0wvz76KfByrjv1pzO0ShQyba-xCVvqBSt8j4zVTN7DVxHsFXkmJu_7sjv7V1voDfyMIfIYrcQo9vDJnrrsJv96DGWvDWqJUDdxIdlVVJ1oLXejIaVkq2l_0_w3IEkaKnWAbR5i6DCd_UP3wuLpj8BCcLJjAyIPuvWp8nDnqFDsfqLMvEkmuz4tJ0WfOf1lD0MSA"/>
+<div class="absolute top-3 left-3 bg-primary text-white font-label-md px-3 py-1 rounded-md">CHE202</div>
+<div class="absolute top-3 right-3 bg-secondary-container text-on-secondary-container font-label-md px-3 py-1 rounded-md shadow-sm">4 Credits</div>
+</div>
+<div class="p-sm flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Organic Chemistry II</h3>
+</div>
+<div class="flex items-center gap-xs mb-md">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="font-label-md text-on-surface-variant">Dr. Marcus Vane</span>
+</div>
+<div class="space-y-xs mb-lg flex-grow">
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Mon, Wed • 1:00 PM - 2:30 PM</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span>Science Park, Lab 3</span>
+</div>
+<div class="flex items-center gap-sm font-label-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span class="text-on-surface-variant">Seats Available:</span>
+<span class="text-secondary font-bold">28 / 50</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-white font-label-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">
+                        Enroll Now
+                    </button>
+</div>
+</div>
+<!-- Course Card 5 -->
+<div class="flex flex-col bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An artistic high-angle shot of a classic typewriter surrounded by scattered manuscript pages and a quill. The scene is illuminated by warm, localized lighting, creating a focused, scholarly atmosphere. The color scheme features creamy whites, sepia tones, and deep navy accents, conveying a sense of literary history, creativity, and academic depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTXlVDM9zyDqflxfAsnkYDp_VLcA4NzrRTi7fB6dVJY7v0yjiijIbPn8kCfBoWAu2rk-DI8Qu7jCtndDREV0TL9OkHiYE1IJekjm-lUIxBaClpYVOI7S-LWPH0_jYzizkVatVdWWO1Td_XKz-zXIXAEzwABGoLyF08ato5CjsDKSnXgAvp8qc0I22c1dJaJiL60vG9s-3Ac_et_3eVDNWuHZkakFUICFPud_oIOhWGR0x5ZAG5y0Uc4w"/>
+<div class="absolute top-3 left-3 bg-primary text-white font-label-md px-3 py-1 rounded-md">ENG240</div>
+<div class="absolute top-3 right-3 bg-secondary-container text-on-secondary-container font-label-md px-3 py-1 rounded-md shadow-sm">3 Credits</div>
+</div>
+<div class="p-sm flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Victorian Literature</h3>
+</div>
+<div class="flex items-center gap-xs mb-md">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="font-label-md text-on-surface-variant">Prof. Emily Bronte</span>
+</div>
+<div class="space-y-xs mb-lg flex-grow">
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Tue, Thu • 11:00 AM - 12:30 PM</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span>Library Hall, RM 12</span>
+</div>
+<div class="flex items-center gap-sm font-label-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span class="text-on-surface-variant">Seats Available:</span>
+<span class="text-secondary font-bold">15 / 30</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-white font-label-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">
+                        Enroll Now
+                    </button>
+</div>
+</div>
+<!-- Course Card 6 -->
+<div class="flex flex-col bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stylized digital image showing a network of interconnected glowing nodes over a dark blue background. The nodes are bright white and emerald green, representing a secure digital infrastructure. The lighting is high-contrast, with a modern, tech-focused look that feels sophisticated and secure. The palette is dominated by deep navy blue, vibrant green, and clean white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7bDnDPLjvhumL5iq9VxYiGTGMtmYdnrlHbf5vM_-hR5BU6wHzT6uZ-GqDSfcwKKh6rfE9dpoNgfDyZGeZFDSBZ9Rczyb1oqtuhWGOdE2ARJw6T0yyR1-M6WMPdrJQPM3uAcVe6rQmMZlaxSDgTDgfRZo-houRejfOaAoFAwEsSlWEejVvTZdzqQSACXQ1oDadinUQq0clorXWQKI4KtWQnBqmy8-k4pebHajY1YKSvuuO58U-HOptCQ"/>
+<div class="absolute top-3 left-3 bg-primary text-white font-label-md px-3 py-1 rounded-md">CS440</div>
+<div class="absolute top-3 right-3 bg-secondary-container text-on-secondary-container font-label-md px-3 py-1 rounded-md shadow-sm">4 Credits</div>
+</div>
+<div class="p-sm flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Network Security</h3>
+</div>
+<div class="flex items-center gap-xs mb-md">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="font-label-md text-on-surface-variant">Dr. Kevin Mitnick</span>
+</div>
+<div class="space-y-xs mb-lg flex-grow">
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>Friday • 2:00 PM - 5:00 PM</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span>Cyber Lab B</span>
+</div>
+<div class="flex items-center gap-sm font-label-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span class="text-on-surface-variant">Seats Available:</span>
+<span class="text-secondary font-bold">8 / 20</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-white font-label-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">
+                        Enroll Now
+                    </button>
+</div>
+</div>
+</section>
+<!-- Pagination -->
+<footer class="mt-xl flex items-center justify-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-label-md shadow-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all font-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all font-label-md">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all font-label-md">8</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</footer>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if(this.disabled) return;
+                
+                // Simple ripple-like effect
+                const x = e.clientX - e.target.offsetLeft;
+                const y = e.clientY - e.target.offsetTop;
+                
+                const ripple = document.createElement('span');
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Filter button toggle logic (simplified for demo)
+        const filterButtons = document.querySelectorAll('button.rounded-full');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.classList.contains('bg-primary')) return; // Active stays active
+                
+                // Reset others
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'border', 'border-outline-variant', 'text-on-surface-variant');
+                });
+                
+                // Set current
+                btn.classList.add('bg-primary', 'text-white', 'shadow-md');
+                btn.classList.remove('bg-white', 'border', 'border-outline-variant', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

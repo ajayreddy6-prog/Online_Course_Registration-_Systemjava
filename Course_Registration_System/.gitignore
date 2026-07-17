@@ -1,0 +1,37 @@
+# Compiled class files
+target/
+
+# Maven
+*.jar
+*.war
+*.ear
+!apache-maven-3.9.6/**
+
+# Maven wrapper
+.mvn/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQLite database (runtime generated)
+coursereg.db
+
+# Logs
+*.log
+
+# Maven downloaded archive
+maven.zip
+
+# Local Maven repository (if bundled)
+apache-maven-3.9.6/
